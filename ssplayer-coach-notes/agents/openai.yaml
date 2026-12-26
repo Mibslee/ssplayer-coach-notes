@@ -1,0 +1,6 @@
+interface:
+  display_name: "SSplayer 教练笔记"
+  short_description: "使用非加密套路资料，点视频、波形或原谱，自动写入对应小节的教练笔记。"
+  default_prompt: "请用 $ssplayer-coach-notes 帮我从零做一套教练笔记。缺素材时告诉我该给哪些文件，拿到后先生成能点时间、听音乐的空白备课页，再把我的口令整理成可导入的 .ssnote。"
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; media-src blob: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>教练笔记 · SSplayer</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 36 36" width="33" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#135c49"/><path d="M8 17v4m5-10v15m5-19v22m5-17v12m5-9v5" stroke="#beffd3" stroke-width="2.6" stroke-linecap="round"/></svg>教练笔记 <span>SSplayer</span></div>
+  <nav><small id="saved" aria-live="polite">本地编辑</small><button class="line" id="importBtn">读入笔记</button><button id="exportBtn" class="solid">导出笔记 <span>↗</span></button></nav>
+</header>
+<noscript>此入口需要启用浏览器的 JavaScript。文件可离线打开。</noscript>
+<div id="error" role="alert" hidden></div>
+<main>
+  <aside class="panel" id="library">
+    <div id="course"></div>
+    <div class="asideTitle"><b>全部曲目</b><span id="coverage"></span></div>
+    <div id="tracks"></div>
+    <button class="flat" id="infoBtn">查看课程信息</button>
+  </aside>
+  <section id="workspace">
+    <label id="searchbox"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="search" type="search" placeholder="找歌曲、动作或时间，如侧踢、T2、01:20" aria-label="全套搜索" autocomplete="off"><kbd>/</kbd></label>
+    <div id="mobileSelect"><select id="choose" aria-label="选择曲目"></select><button class="line" id="goWrite">去写笔记</button></div>
+    <div class="panel" id="song">
+      <div id="songTitle"></div>
+      <div class="row tools">
+        <div class="switch" id="views"><button id="viewVideo">视频</button><button id="viewAudio">音乐</button><button id="viewSheet">原谱</button></div>
+        <button id="mediaBtn" class="flat">本地素材</button>
+      </div>
+      <div id="mediaSettings" hidden>
+        <button class="chip" id="attach">选音乐</button><input type="file" accept="audio/*,.m4a,.mp3" multiple hidden id="musicFiles">
+        <button class="chip" id="pickVideo">选视频</button><input type="file" accept="video/*" hidden id="videoFile">
+        <button class="chip" id="pickPackage" hidden>选自制包</button><input type="file" accept=".ssroutine,.ssroutinesigned" id="playPack" hidden>
+        <p class="caption" id="mediaHint">无需联网。文件移动后，请选择原始录音和同版视频。</p>
+      </div>
+      <div id="screen" hidden><video id="movie" controls playsinline preload="metadata"></video></div>
+      <div id="paper" hidden><div id="paperTabs" class="row"></div><div id="sheetScroll" tabindex="0"><div id="sheet"></div></div></div>
+      <div id="player" hidden><audio id="sound" preload="metadata" controls></audio></div>
+      <div id="clockRow" class="row"><div><strong id="clock"></strong><small id="subClock"></small></div><div class="controls"><button id="minus" class="chip" aria-label="后退一秒">−1s</button><button id="plus" class="chip" aria-label="前进一秒">+1s</button><button class="solid" id="capture">记此刻</button></div></div>
+
+      <div id="ruler" aria-label="按本节时间定位" tabindex="0" role="slider" aria-valuemin="0"></div>
+      <div class="row muted caption" id="rulerText"></div>
+    </div>
+    <div class="row" id="listTitle"></div>
+    <div id="timeline" class="panel"></div>
+  </section>
+  <section id="side" class="panel">
+    <div class="row tabs"><button id="writeTab" type="button" class="active">写笔记</button><button id="allTab" type="button">已写笔记 <span id="total">0</span></button></div>
+    <div id="compose">
+      <div class="row"><b id="target"></b><button id="backBtn" class="flat">定位动作 ↑</button></div>
+      <div class="switch"><button id="global">本节全局</button><button id="timed">绑定时间点</button></div>
+      <div id="where"></div>
+      <textarea id="text" aria-label="笔记正文" placeholder="写下想对学员说的话，或留给自己的提醒…" rows="5" maxlength="32768"></textarea>
+      <div class="row" id="hints"><button id="polish" title="整理口语并对照原话">整理口语</button><button data-hint="动作要点">要点</button><button data-hint="教学口令">口令</button><button data-hint="激励">激励</button><button data-hint="退阶">退阶</button></div>
+      <div class="row" id="saveRow"><button id="cancel" hidden class="line">取消</button><button class="solid" id="save">＋ 加入笔记</button></div>
+      <button id="batchBtn" class="line">批量写入 / 交给 Skill 整理</button>
+      <p class="saveHint">关闭前请导出，下次可读入续写。</p>
+      <div id="recent"></div>
+    </div>
+    <div id="overview" hidden></div>
+  </section>
+</main>
+<dialog id="modal" aria-labelledby="modalTitle">
+  <div class="dialogHead row"><h2 id="modalTitle"></h2><button id="close" class="x" aria-label="关闭">×</button></div>
+  <div id="inside"></div><div class="notice bad" role="alert" id="formError" hidden></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script id="payload" type="application/json">@@DATA@@</script>
+<script>@@CORE@@</script><script>@@LANG@@</script><script>@@APP@@</script>
+</body></html>
